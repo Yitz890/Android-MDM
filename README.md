@@ -3,7 +3,7 @@
 **A local, subscription-free web filter and parental-control MDM for Android.**
 All filtering happens **on the phone**. There's no account, no cloud service, and nothing is sent to a filtering provider.
 
-**[⬇ Download WebFilter.apk (Release 1)](https://github.com/Yitz890/Android-MDM/releases/download/MDM/WebFilter.apk)** · [Release page](https://github.com/Yitz890/Android-MDM/releases/tag/MDM)
+**[⬇ Download WebFilter.apk (Latest Release)](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)** · [Release page](https://github.com/Yitz890/Android-MDM/releases/tag/Filter)
 
 - **App:** Web Filter (`com.yitz.filter`)
 - **Works on:** Android 6.0+ and every CPU type (ARM, ARM64, x86, x86-64, RISC‑V), touch or D‑pad/flip phones
@@ -20,9 +20,9 @@ The setup script installs the app, makes it the **device owner** (strongest prot
 ### Linux / macOS
 
 ```bash
-git clone https://github.com/Yitz890/Android-MDM.git
+git clone [https://github.com/Yitz890/Android-MDM.git](https://github.com/Yitz890/Android-MDM.git)
 cd Android-MDM
-curl -L -o WebFilter.apk https://github.com/Yitz890/Android-MDM/releases/download/MDM/WebFilter.apk
+curl -L -o WebFilter.apk [https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)
 chmod +x setup.sh
 ./setup.sh
 ```
@@ -34,13 +34,13 @@ No adb? Ubuntu/Debian: `sudo apt install adb` · macOS: `brew install android-pl
 In **Command Prompt**:
 
 ```bat
-git clone https://github.com/Yitz890/Android-MDM.git
+git clone [https://github.com/Yitz890/Android-MDM.git](https://github.com/Yitz890/Android-MDM.git)
 cd Android-MDM
-curl -L -o WebFilter.apk https://github.com/Yitz890/Android-MDM/releases/download/MDM/WebFilter.apk
+curl -L -o WebFilter.apk [https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)
 setup.bat
 ```
 
-No git? Click **Code › Download ZIP** on this page, unzip it, put `WebFilter.apk` in the folder, and double-click `setup.bat`.
+No git? Click **Code › Download ZIP** on this page, unzip it, download [WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk) into the folder, and double-click `setup.bat`.
 
 No adb? Download [SDK Platform-Tools for Windows](https://developer.android.com/tools/releases/platform-tools) and unzip it into the same folder, so you have a `platform-tools` folder next to `setup.bat`.
 
@@ -142,38 +142,17 @@ Optional **device controls:** camera, adding accounts, uninstalling apps, Wi‑F
 
 Once protection is on, USB debugging and installs are blocked, so:
 
-1. Download the new `WebFilter.apk` from [Releases](https://github.com/Yitz890/Android-MDM/releases).
+1. Download the new [WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk).
 2. Open Web Filter, enter the PIN, tap **Allow one install now**, and switch off **Block USB debugging** (in Device controls).
 3. Turn on USB debugging.
 4. Run `./setup.sh` (or `setup.bat`).
 5. Switch **Block USB debugging** back on.
 
-> Updates only install over an APK signed with the **same key**. The release APKs are all signed with the same key. If you build your own APK, uninstall the release version first (see **Removing**).
+> Updates only install over an APK signed with the **same key**. The release APKs are all signed with the same key.
 
 ## Removing
 
 Open Web Filter, enter the PIN, then tap **Uninstall Web Filter**. This clears device owner and device admin, restores everything, then uninstalls. With device owner, `adb uninstall` won't work.
-
----
-
-## Build from source (Linux / macOS)
-
-You need:
-- Android SDK: `build-tools` and a platform `android-30` or newer
-- JDK 11+
-- `adb`
-
-The project has no Gradle, no libraries and no other apps.
-
-```bash
-sdkmanager "build-tools;34.0.0" "platforms;android-34" "platform-tools"   # if needed
-export ANDROID_HOME=$HOME/Android/Sdk
-
-./build.sh            # build WebFilter.apk, then run setup.sh
-./build.sh --build    # only build WebFilter.apk
-```
-
-`build.sh` creates a signing key the first time (`filter.keystore` + `filter.keystore.pass`). **Never commit them**; they're in `.gitignore`. Anyone with both files could sign a fake update.
 
 ---
 
@@ -186,7 +165,6 @@ export ANDROID_HOME=$HOME/Android/Sdk
 | `AndroidManifest.xml` | App manifest |
 | `setup.sh` / `setup.bat` | Set up a phone from Linux/macOS / Windows |
 | `tools/phone-setup.sh` | The setup steps that run on the phone (used by both scripts) |
-| `build.sh` | Build the APK (Linux/macOS), then run `setup.sh` |
 
 ## How it works
 
