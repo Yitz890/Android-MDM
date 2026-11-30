@@ -19,10 +19,11 @@ The setup script installs the app, makes it the **device owner** (strongest prot
 
 ### Linux / macOS
 
+Download `setup.sh` and `WebFilter.apk` into the same folder, then run:
+
 ```bash
-git clone [https://github.com/Yitz890/Android-MDM.git](https://github.com/Yitz890/Android-MDM.git)
-cd Android-MDM
-curl -L -o WebFilter.apk [https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)
+curl -L -O [https://raw.githubusercontent.com/Yitz890/Android-MDM/main/setup.sh](https://raw.githubusercontent.com/Yitz890/Android-MDM/main/setup.sh)
+curl -L -O [https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)
 chmod +x setup.sh
 ./setup.sh
 ```
@@ -31,16 +32,15 @@ No adb? Ubuntu/Debian: `sudo apt install adb` · macOS: `brew install android-pl
 
 ### Windows
 
-In **Command Prompt**:
+Download `setup.bat` and `WebFilter.apk` into the same folder, then run in **Command Prompt**:
 
 ```bat
-git clone [https://github.com/Yitz890/Android-MDM.git](https://github.com/Yitz890/Android-MDM.git)
-cd Android-MDM
-curl -L -o WebFilter.apk [https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)
+curl -L -O [https://raw.githubusercontent.com/Yitz890/Android-MDM/main/setup.bat](https://raw.githubusercontent.com/Yitz890/Android-MDM/main/setup.bat)
+curl -L -O [https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)
 setup.bat
 ```
 
-No git? Click **Code › Download ZIP** on this page, unzip it, download [WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk) into the folder, and double-click `setup.bat`.
+Or download [setup.bat](https://raw.githubusercontent.com/Yitz890/Android-MDM/main/setup.bat) and [WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk) in your browser into the same folder, and double-click `setup.bat`.
 
 No adb? Download [SDK Platform-Tools for Windows](https://developer.android.com/tools/releases/platform-tools) and unzip it into the same folder, so you have a `platform-tools` folder next to `setup.bat`.
 
@@ -55,7 +55,7 @@ No adb? Download [SDK Platform-Tools for Windows](https://developer.android.com/
 
 ## Setup script options
 
-Both `setup.sh` (Linux/macOS) and `setup.bat` (Windows) take the same options, and run the **same steps on the phone** (`tools/phone-setup.sh`).
+Both `setup.sh` (Linux/macOS) and `setup.bat` (Windows) take the same options, and run the **same setup steps on the phone**.
 
 | Option | What it does |
 |---|---|
@@ -142,7 +142,7 @@ Optional **device controls:** camera, adding accounts, uninstalling apps, Wi‑F
 
 Once protection is on, USB debugging and installs are blocked, so:
 
-1. Download the new [WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk).
+1. Download the new [WebFilter.apk](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk) into the same folder as your setup script.
 2. Open Web Filter, enter the PIN, tap **Allow one install now**, and switch off **Block USB debugging** (in Device controls).
 3. Turn on USB debugging.
 4. Run `./setup.sh` (or `setup.bat`).
@@ -155,25 +155,6 @@ Once protection is on, USB debugging and installs are blocked, so:
 Open Web Filter, enter the PIN, then tap **Uninstall Web Filter**. This clears device owner and device admin, restores everything, then uninstalls. With device owner, `adb uninstall` won't work.
 
 ---
-
-## Repository layout
-
-| Path | What it is |
-|---|---|
-| `src/com/yitz/filter/` | All Java source (no libraries) |
-| `res/` | Strings, icon, accessibility and device-admin config |
-| `AndroidManifest.xml` | App manifest |
-| `setup.sh` / `setup.bat` | Set up a phone from Linux/macOS / Windows |
-| `tools/phone-setup.sh` | The setup steps that run on the phone (used by both scripts) |
-
-## How it works
-
-| Part | Role |
-|---|---|
-| **VPN** (`FilterVpnService`) | A local tunnel that carries only DNS and traffic to known public resolvers. Every lookup is checked on the phone; blocked sites are sent to the block page. |
-| **Block server** (`BlockServer`) | A tiny HTTP/HTTPS server inside the tunnel that serves the block page. HTTPS uses per-site certificates from the phone's own local CA (`LocalCa`, `CertMaker`). |
-| **Guard** (`GuardService`) | An accessibility service that closes protected screens, blocks apps and installs, shows the block page, and restarts the filter. The screen rules are in `ScreenRules`. |
-| **Device admin / owner** (`AdminReceiver`, `Tamper`) | Uninstall protection and Android-level restrictions. |
 
 ## Feature support by Android version
 
