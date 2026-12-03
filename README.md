@@ -3,7 +3,7 @@
 **A local, subscription-free web filter and parental-control MDM for Android.**
 All filtering happens **on the phone**. There's no account, no cloud service, and nothing is sent to a filtering provider.
 
-**[⬇ Download WebFilter.apk (Latest Release)](https://github.com/Yitz890/Android-MDM/releases/download/Filter/WebFilter.apk)** · [Release page](https://github.com/Yitz890/Android-MDM/releases/tag/Filter)
+**[⬇ Download WebFilter.apk (Latest Release)](https://github.com/Yitz890/Android-MDM/releases/download/Allow_Settings/WebFilter.apk)** · [Release page](https://github.com/Yitz890/Android-MDM/releases/download/Allow_Settings/)
 
 - **App:** Web Filter (`com.yitz.filter`)
 - **Works on:** Android 6.0+ and every CPU type (ARM, ARM64, x86, x86-64, RISC‑V), touch or D‑pad/flip phones
